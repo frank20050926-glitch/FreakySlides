@@ -1,0 +1,53 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version (e.g. 1.0.0-beta.1)'
+        required: true
+        default: '1.0.0-beta.1'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "ver=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "ver=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Package skill
+        run: python3 skill/scripts/package_skill.py ${{ steps.v.outputs.ver }}
+
+      - name: Verify zip
+        run: |
+          python3 - <<'PY'
+          import zipfile, glob
+          z = zipfile.ZipFile(glob.glob('dist/freakyslides-skill-v*.zip')[0])
+          names = z.namelist()
+          assert 'skill/SKILL.md' in names
+          assert 'LICENSE' in names
+          assert any('design-modes/08-interactive-experience.md' in n for n in names)
+          print('zip ok', len(names), 'entries')
+          PY
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.ver }}
+          name: FreakySlides v${{ steps.v.outputs.ver }}
+          prerelease: true
+          body_path: CHANGELOG.md
+          files: dist/freakyslides-skill-v${{ steps.v.outputs.ver }}.zip

@@ -1,0 +1,59 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install root deps
+        run: npm ci || npm i
+
+      - name: Install playwright chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate skill structure
+        run: |
+          test -f skill/SKILL.md
+          test -f skill/references/design-modes/01-classic.md
+          test -f skill/references/design-modes/08-interactive-experience.md
+          test -f workflows/quick.md
+          test -f LICENSE
+          test -f README.md
+          echo "skill structure ok"
+
+      - name: QA demos (structure, console errors, overflow)
+        run: |
+          for f in examples/*.html; do
+            node tests/qa_deck.mjs "$f" "tests/out/$(basename "$f" .html)" > /tmp/qa.json
+            node -e "const d=require('/tmp/qa.json'); if(d.errors.length||d.overflow.length||d.navigated.length<1) process.exit(1)"
+          done
+
+      - name: Build website
+        run: |
+          cd website
+          npm ci || npm i
+          npm run build
+
+      - name: Check build output
+        run: |
+          test -f website/dist/index.html
+          test -f website/dist/og-image.png
+          test -f website/dist/skill/freakyslides-skill-v1.0.0-beta.1.zip
+          test -f website/dist/demos/01-classic.html
+          test -f website/dist/demos/08-interactive-experience.html
+
+      - name: Package skill
+        run: python3 skill/scripts/package_skill.py 1.0.0-beta.1
