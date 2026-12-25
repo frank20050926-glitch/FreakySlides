@@ -19,7 +19,7 @@ OUT_DIR = ROOT / "dist"
 OUT_DIR.mkdir(exist_ok=True)
 OUT = OUT_DIR / f"freakyslides-skill-v{VERSION}.zip"
 
-SKIP_DIRS = {"node_modules", ".git", "tests/out", "export", "dist"}
+SKIP_DIRS = {"node_modules", ".git", "out", "export", "dist", "blind", "preview"}
 SKIP_FILES = {".DS_Store"}
 
 files = []
@@ -28,7 +28,10 @@ for p in sorted(ROOT.rglob("*")):
         continue
     rel = p.relative_to(ROOT)
     parts = set(rel.parts)
+    # match directory segments (a path like tests/out has segment 'out'), not a slash string
     if parts & SKIP_DIRS or p.name in SKIP_FILES:
+        continue
+    if "tests" in parts:
         continue
     if not (str(rel).startswith("skill/") or str(rel).startswith("workflows/")
             or str(rel).startswith("resources/") or p.name in {"LICENSE", "README.md"}):
