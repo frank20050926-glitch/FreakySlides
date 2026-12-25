@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Experience — 光的三種速度</title>
+<style>
+:root{--bg:#0e1016;--fg:#eef0f4;--muted:#8d94a3;--accent:#7aa2ff;--line:#242938;--k:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;
+  font-family:"Inter","Noto Sans TC","PingFang TC",sans-serif}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1920px;height:1080px;transform:scale(var(--k));transform-origin:top left;
+  background:var(--bg);color:var(--fg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:112px;display:none;flex-direction:column}
+.slide.active{display:flex}
+.step{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:96px;line-height:1.04;font-weight:700;letter-spacing:-.02em;margin-top:20px;max-width:1400px}
+h2{font-size:64px;line-height:1.06;font-weight:700;margin-top:20px}
+p{font-size:34px;line-height:1.5;color:var(--muted);max-width:1100px;margin-top:24px}
+.controls{display:flex;align-items:center;gap:24px;margin-top:48px}
+.controls button{font:inherit;font-size:26px;padding:14px 30px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--fg);border:1px solid var(--line)}
+.controls button[aria-pressed="true"]{background:var(--accent);color:#0b0d12;border-color:var(--accent)}
+.controls input[type=range]{width:520px;accent-color:var(--accent)}
+canvas{position:absolute;right:112px;top:50%;transform:translateY(-50%);
+  border:1px solid var(--line);border-radius:12px;background:#0b0d12}
+.readout{position:absolute;left:112px;bottom:64px;font-size:22px;color:var(--muted)}
+.foot{position:absolute;right:112px;bottom:64px;font-size:22px;color:var(--muted)}
+.try{font-size:24px;color:var(--accent);margin-top:24px}
+#hud{position:fixed;left:16px;bottom:14px;font-size:12px;color:#555;font-family:ui-monospace,monospace}
+#notes{position:fixed;right:0;top:0;width:420px;height:100%;background:#14161b;color:#e8e8e8;
+  padding:24px;overflow:auto;display:none;font-size:16px;line-height:1.6}
+#notes.open{display:block}#notes .note{display:none}#notes .note.active{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><main id="stage">
+  <section class="slide active">
+    <div class="step">Interactive Experience · Demo</div>
+    <h1>光的三種速度</h1>
+    <p>拖曳滑桿或按按鈕，看光如何隨速度改變。</p>
+    <div class="try">試試看：拖曳滑桿 →</div>
+    <div class="readout" id="readout">速度：1.0×</div>
+    <div class="foot">1 / 2</div>
+  </section>
+
+  <section class="slide">
+    <div class="step">Interactive Experience · Demo</div>
+    <h2>讓光動起來</h2>
+    <div class="controls">
+      <button id="b1" aria-pressed="true">慢</button>
+      <button id="b2" aria-pressed="false">快</button>
+      <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1" aria-label="速度">
+    </div>
+    <canvas id="c" width="620" height="620" aria-label="光點示意"></canvas>
+    <div class="readout" id="readout2">速度：1.0×</div>
+    <div class="foot">2 / 2</div>
+  </section>
+</main></div>
+<div id="hud">← → · F · P</div>
+<aside id="notes">
+  <div class="note active">開場：說明互動規則，邀請操作。</div>
+  <div class="note">操作區：請觀眾拖動滑桿，觀察速度變化。</div>
+</aside>
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const notes=[...document.querySelectorAll('#notes .note')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let i=0, speed=1, raf=null, t=0;
+  const canvas=document.getElementById('c');
+  const ctx=canvas.getContext('2d');
+  const readout=document.getElementById('readout');
+  const readout2=document.getElementById('readout2');
+  const slider=document.getElementById('speed');
+  const b1=document.getElementById('b1'), b2=document.getElementById('b2');
+  const scale=()=>stage.style.setProperty('--k',Math.min(innerWidth/1920,innerHeight/1080));
+  function draw(){
+    if(!ctx)return;
+    const w=canvas.width,h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='#0b0d12';ctx.fillRect(0,0,w,h);
+    for(let k=0;k<40;k++){
+      const a=k/40*Math.PI*2+t*speed*0.6;
+      const r=120+k*5;
+      const x=w/2+Math.cos(a)*r*0.6, y=h/2+Math.sin(a)*r*0.6;
+      ctx.globalAlpha=0.25+0.5*Math.sin(k+t*speed);
+      ctx.fillStyle='#7aa2ff';
+      ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function loop(now){
+    if(i!==1||reduce.matches){raf=null;return;}
+    t=now/1000; draw(); raf=requestAnimationFrame(loop);
+  }
+  function start(){ if(raf===null&&i===1&&!reduce.matches) raf=requestAnimationFrame(loop); }
+  function setSpeed(v){
+    speed=Math.max(0.2,Math.min(3,+v));
+    slider.value=speed;
+    readout.textContent='速度：'+speed.toFixed(1)+'×';
+    readout2.textContent='速度：'+speed.toFixed(1)+'×';
+    b1.setAttribute('aria-pressed',speed<1?'true':'false');
+    b2.setAttribute('aria-pressed',speed>=1?'true':'false');
+  }
+  slider.addEventListener('input',e=>setSpeed(e.target.value));
+  b1.onclick=()=>setSpeed(0.5);
+  b2.onclick=()=>setSpeed(2.5);
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');});
+    notes.forEach((s,k)=>s.classList.toggle('active',k===i));
+    if(i===1)start();}
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key.toLowerCase();
+    if(k==='arrowright'||k===' '||k==='pagedown'||k==='enter'){e.preventDefault();show(i+1);}
+    else if(k==='arrowleft'||k==='pageup'||k==='backspace'){e.preventDefault();show(i-1);}
+    else if(k==='f'){document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.();}
+    else if(k==='p'){document.getElementById('notes').classList.toggle('open');}
+  });
+  addEventListener('resize',scale);scale();setSpeed(1);draw();show(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+---
+// Section 01 — Hero + Section 02 — Why HTML?
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">01 — OPEN SOURCE · AI PRESENTATION DESIGN SYSTEM</div>
+        <h1>它拯救了我<br>無數個<em>北藝大</em><br>的夜晚。</h1>
+      </div>
+      <div class="hero-right">
+        <p class="lede">Design freely. Present anywhere.<br>這學期，我透過 AI 與 HTML 做課堂簡報，慢慢長出一套從研究、敘事到設計的方法。現在把它免費開源。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#builder">免費開始使用</a>
+          <a class="btn ghost" href="#showcase">探索簡報作品</a>
+          <a class="btn ghost" href="https://github.com/frank20050926-glitch/FreakySlides" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><b>8</b><span>Design Modes</span></div>
+      <div><b>6</b><span>Output Formats</span></div>
+      <div><b>3</b><span>Workflows</span></div>
+      <div><b>0</b><span>Accounts Needed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 — WHY HTML?</div>
+        <h2>簡報，<br>為什麼<br>可以是一個網站？</h2>
+      </div>
+      <p class="lede">不用懂程式也能理解：HTML 是一份可以被瀏覽器打開的檔案，而瀏覽器什麼都能播——影片、動畫、互動、滾動。</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card reveal">
+        <h3>它是一個檔案</h3>
+        <p>不用安裝 PowerPoint，不用登入平台。一個 HTML 檔，用瀏覽器打開就能播，離線也可以。</p>
+      </article>
+      <article class="card reveal">
+        <h3>它能播任何東西</h3>
+        <p>影片、GIF、SVG 圖表、CSS 動畫、滾動敘事——傳統簡報要外掛才做得到的，這裡是標配。</p>
+      </article>
+      <article class="card reveal">
+        <h3>它會變成你需要的格式</h3>
+        <p>同一份 HTML，可以輸出 PDF、PPTX、PNG 和講稿。做一次，交多份。</p>
+      </article>
+    </div>
+
+    <div class="why-demo reveal" style="margin-top: clamp(32px,4vw,56px); border:1px solid var(--rule); padding: 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div>
+          <div class="eyebrow" style="color:var(--accent)">LIVE DEMO</div>
+          <p style="font-size:15px; color:var(--muted); margin-top:4px">這份就是 HTML 簡報：拖曳、滾動、全螢幕。</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <a class="btn small" href={`${base}/demos/02-cinematic.html`} target="_blank" rel="noopener">開啟 Cinematic ↗</a>
+          <a class="btn ghost small" href={`${base}/demos/03-scrollytelling.html`} target="_blank" rel="noopener">開啟 Scrollytelling ↗</a>
+        </div>
+      </div>
+      <div style="margin-top:16px; aspect-ratio:16/9; background:#0c0c0c; border:1px solid var(--rule); overflow:hidden">
+        <iframe src={`${base}/demos/02-cinematic.html`} title="Cinematic demo live preview"
+          style="width:100%; height:100%; border:0; pointer-events:none" loading="lazy"></iframe>
+      </div>
+      <p class="small" style="margin-top:10px; letter-spacing:.04em; text-transform:none">
+        預覽為即時渲染；按「開啟」可在新分頁操作（← → 翻頁、F 全螢幕、P 講稿）。
+      </p>
+    </div>
+  </div>
+</section>

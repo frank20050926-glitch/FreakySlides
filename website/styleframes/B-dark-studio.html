@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction B — Dark Studio</title>
+<style>
+:root{--bg:#0b0d10;--fg:#f2f4f6;--muted:#8b93a1;--accent:#59e3b0;--line:#1e232b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);
+  font-family:"Inter","Noto Sans TC","PingFang TC",sans-serif;min-height:100vh;overflow-x:hidden}
+.grid-bg{position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:96px 96px;opacity:.35}
+.wrap{position:relative;max-width:1440px;margin:0 auto;padding:56px 64px}
+.nav{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted)}
+.nav b{color:var(--fg);font-weight:600}
+.hero{margin-top:14vh}
+.kicker{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(64px,8.4vw,148px);line-height:.98;font-weight:800;letter-spacing:-.035em;
+  margin:28px 0 36px;max-width:1280px}
+h1 span{color:var(--accent)}
+.lede{font-size:20px;line-height:1.6;color:var(--muted);max-width:640px}
+.row{display:flex;gap:16px;margin-top:56px;flex-wrap:wrap}
+.btn{font-size:15px;padding:16px 30px;border-radius:999px;text-decoration:none;
+  background:var(--accent);color:#07110d;font-weight:700}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.meta{display:flex;gap:64px;margin-top:96px;padding-top:24px;border-top:1px solid var(--line)}
+.meta div{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta b{display:block;font-size:44px;color:var(--fg);letter-spacing:-.02em;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="wrap">
+  <div class="nav"><b>FreakySlides</b><span>FreakyLab · Open Source</span></div>
+  <div class="hero">
+    <div class="kicker">AI Presentation Design System</div>
+    <h1>Design freely.<br><span>Present anywhere.</span></h1>
+    <p class="lede">它拯救了我無數個北藝大的夜晚。一個免費、開源、跨 AI 平台的簡報設計 Skill。</p>
+    <div class="row">
+      <a class="btn" href="#">免費開始使用</a>
+      <a class="btn ghost" href="#">觀看作品</a>
+    </div>
+    <div class="meta">
+      <div><b>8</b>Design Modes</div>
+      <div><b>6</b>Output Formats</div>
+      <div><b>0</b>Accounts Needed</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

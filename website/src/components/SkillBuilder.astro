@@ -1,0 +1,107 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section id="builder">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">06 — SKILL BUILDER</div>
+        <h2>告訴它你要做什麼，<br>打包好拿給 AI。</h2>
+      </div>
+      <p class="lede">全部在瀏覽器本機執行：沒有後端、沒有 AI API、不用登入。產生的指令可以直接貼給 Claude、ChatGPT 或任何 Agent。</p>
+    </div>
+
+    <div class="builder">
+      <div class="tabs" role="tablist" aria-label="Builder mode">
+        <button class="tab" role="tab" aria-selected="true" data-tab="quick">Quick Start</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="custom">Customize</button>
+      </div>
+
+      <!-- Quick Start -->
+      <div class="panel" id="panel-quick">
+        <div class="grid-2">
+          <div>
+            <h3>三步開始</h3>
+            <ol class="steps">
+              <li><span>1</span>選擇你的 AI 平台</li>
+              <li><span>2</span>下載完整 Skill（一個 ZIP）</li>
+              <li><span>3</span>複製啟動指令，貼給它</li>
+            </ol>
+            <div class="field">
+              <label class="small" for="q-platform">AI 平台</label>
+              <select id="q-platform">
+                <option value="claude">Claude</option>
+                <option value="chatgpt">ChatGPT</option>
+                <option value="claude-code">Claude Code</option>
+                <option value="codex">Codex</option>
+                <option value="hermes">Hermes</option>
+                <option value="generic">其他 AI Agent</option>
+              </select>
+            </div>
+            <div class="quick-actions">
+              <a class="btn" href={`${base}/skill/freakyslides-skill-v1.0.0-beta.1.zip`} download>下載完整 Skill .zip</a>
+              <button class="btn ghost" id="q-copy" type="button">複製啟動指令</button>
+            </div>
+            <p class="small" id="q-hint" style="margin-top:12px"></p>
+          </div>
+          <div>
+            <label class="small" for="q-out">啟動指令預覽</label>
+            <pre class="out" id="q-out" aria-live="polite"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customize -->
+      <div class="panel" id="panel-custom" hidden>
+        <div class="grid-2">
+          <form id="c-form" class="c-form" onsubmit="return false">
+            <div class="field"><label class="small" for="c-topic">報告主題</label>
+              <input id="c-topic" type="text" placeholder="例：台灣的夜間光害" /></div>
+            <div class="field"><label class="small" for="c-need">報告需求</label>
+              <textarea id="c-need" rows="2" placeholder="例：大學通識課，4 分鐘，需列來源"></textarea></div>
+            <div class="field"><label class="small" for="c-min">報告時間（分鐘）</label>
+              <input id="c-min" type="number" value="4" min="1" max="60" /></div>
+            <div class="field"><label class="small" for="c-lang">使用語言</label>
+              <select id="c-lang"><option>繁體中文</option><option>English</option><option>雙語（繁中＋英文）</option></select></div>
+            <div class="field"><label class="small" for="c-mode">設計模式</label>
+              <select id="c-mode">
+                <option value="01-classic">01 Classic</option>
+                <option value="02-cinematic">02 Cinematic</option>
+                <option value="03-scrollytelling">03 Scrollytelling</option>
+                <option value="04-editorial">04 Editorial</option>
+                <option value="05-data-storytelling">05 Data Storytelling</option>
+                <option value="06-product-keynote">06 Product Keynote</option>
+                <option value="07-creative-portfolio">07 Creative Portfolio</option>
+                <option value="08-interactive-experience">08 Interactive Experience</option>
+              </select></div>
+            <div class="field"><label class="small" for="c-style">美術風格</label>
+              <select id="c-style"><option>Academic</option><option>Modern Minimal</option><option>Swiss Design</option><option>Cinematic</option><option>Editorial</option><option>Japanese Minimalism</option><option>Retro</option><option>Luxury</option><option>Experimental</option><option>Futuristic</option></select></div>
+            <div class="field"><label class="small" for="c-nav">導覽方式</label>
+              <select id="c-nav"><option>逐頁（鍵盤 ← →）</option><option>滾動式</option><option>兩者皆可</option></select></div>
+            <div class="field"><label class="small" for="c-motion">動態程度</label>
+              <select id="c-motion"><option>Subtle</option><option>None</option><option>Moderate</option><option>Full</option></select></div>
+            <div class="field"><label class="small" for="c-prod">製作模式</label>
+              <select id="c-prod"><option>Pro</option><option>Quick</option><option>Studio</option></select></div>
+            <div class="field"><label class="small" for="c-formats">交付格式</label>
+              <select id="c-formats" multiple size="4">
+                <option selected>HTML</option><option selected>PDF</option>
+                <option selected>講稿</option><option>PPTX</option><option>PNG</option><option>ZIP</option>
+              </select>
+              <span class="small" style="letter-spacing:0; text-transform:none">按住 ⌘／Ctrl 可多選</span></div>
+            <div class="field"><label class="small" for="c-note">特殊需求</label>
+              <input id="c-note" type="text" placeholder="例：不要淺色底、要投影用" /></div>
+            <div class="c-actions">
+              <button class="btn" type="button" id="c-copy">複製指令與 Brief</button>
+              <a class="btn ghost" href={`${base}/skill/freakyslides-skill-v1.0.0-beta.1.zip`} download>下載 Skill .zip</a>
+            </div>
+          </form>
+          <div>
+            <label class="small" for="c-out">產出：Brief ＋ 啟動指令</label>
+            <pre class="out" id="c-out" aria-live="polite"></pre>
+            <div class="chips" id="c-chips"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

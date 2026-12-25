@@ -1,0 +1,109 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const modes = [
+  { n: '01', slug: '01-classic', title: 'Classic', zh: '課堂與學術報告', desc: '字級優先、每頁一個主張、來源留在頁面。', use: '課堂報告、學術、專業簡報' },
+  { n: '02', slug: '02-cinematic', title: 'Cinematic', zh: '電影與影像分析', desc: '滿版畫面、scrim 上的短句、沉默的動態。', use: '電影、影像、藝術分析' },
+  { n: '03', slug: '03-scrollytelling', title: 'Scrollytelling', zh: '滾動式敘事', desc: '固定舞台，狀態由滾動位置推導，往回捲完整逆轉。', use: '歷史、文化、議題、人物' },
+  { n: '04', slug: '04-editorial', title: 'Editorial', zh: '編輯設計', desc: '襯線正文、強烈尺度對比、格線當畫框。', use: '文學、藝術史、文化評論' },
+  { n: '05', slug: '05-data-storytelling', title: 'Data Storytelling', zh: '資料敘事', desc: '一個圖一個發現，數字標題就是結論。', use: '研究數據、統計、資訊圖表' },
+  { n: '06', slug: '06-product-keynote', title: 'Product Keynote', zh: '產品發表', desc: '大字承諾，一頁一件事，最後一個 CTA。', use: '創業、產品、品牌提案' },
+  { n: '07', slug: '07-creative-portfolio', title: 'Creative Portfolio', zh: '創意作品集', desc: '作品最大，留白就是安靜。', use: '作品集、攝影、畢業製作' },
+  { n: '08', slug: '08-interactive-experience', title: 'Interactive Experience', zh: '互動體驗', desc: '讓觀眾動手：滑桿、按鈕、即時圖像。', use: '互動教學、模擬、3D、技術展示' },
+];
+---
+<section id="showcase" class="dark">
+  <div class="wrap">
+    <div class="section-head" style="border-top-color: oklch(0.35 0.02 260)">
+      <div>
+        <div class="eyebrow">03 — SHOWCASE</div>
+        <h2 style="color: oklch(0.95 0.004 90)">八種完成度，<br>同一套 Skill 做的。</h2>
+      </div>
+      <p class="lede">每一支都是可操作的 HTML 簡報，可以直接全螢幕播。全部原創素材，沒有公開任何私人課堂資料。</p>
+    </div>
+
+    <div class="grid-2">
+      <a class="show-card reveal" href={`${base}/demos/02-cinematic.html`} target="_blank" rel="noopener">
+        <div class="show-shot" style="background:#0b0b0d; overflow:hidden">
+          <iframe src={`${base}/demos/02-cinematic.html`} title="Cinematic preview" tabindex="-1"
+            style="width:200%;height:200%;border:0;pointer-events:none;transform:scale(.5);transform-origin:top left" loading="lazy"></iframe>
+        </div>
+        <div class="show-meta"><span>02 · Cinematic</span><span>開啟 Demo ↗</span></div>
+      </a>
+      <a class="show-card reveal" href={`${base}/demos/03-scrollytelling.html`} target="_blank" rel="noopener">
+        <div class="show-shot" style="background:#efece4; overflow:hidden">
+          <iframe src={`${base}/demos/03-scrollytelling.html`} title="Scrollytelling preview" tabindex="-1"
+            style="width:200%;height:200%;border:0;pointer-events:none;transform:scale(.5);transform-origin:top left" loading="lazy"></iframe>
+        </div>
+        <div class="show-meta"><span>03 · Scrollytelling</span><span>開啟 Demo ↗</span></div>
+      </a>
+      <a class="show-card reveal" href={`${base}/demos/04-editorial.html`} target="_blank" rel="noopener">
+        <div class="show-shot" style="background:#f2ede3; overflow:hidden">
+          <iframe src={`${base}/demos/04-editorial.html`} title="Editorial preview" tabindex="-1"
+            style="width:200%;height:200%;border:0;pointer-events:none;transform:scale(.5);transform-origin:top left" loading="lazy"></iframe>
+        </div>
+        <div class="show-meta"><span>04 · Editorial</span><span>開啟 Demo ↗</span></div>
+      </a>
+      <a class="show-card reveal" href={`${base}/demos/06-product-keynote.html`} target="_blank" rel="noopener">
+        <div class="show-shot" style="background:#0d0f14; overflow:hidden">
+          <iframe src={`${base}/demos/06-product-keynote.html`} title="Product keynote preview" tabindex="-1"
+            style="width:200%;height:200%;border:0;pointer-events:none;transform:scale(.5);transform-origin:top left" loading="lazy"></iframe>
+        </div>
+        <div class="show-meta"><span>06 · Product Keynote</span><span>開啟 Demo ↗</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .show-card { text-decoration: none; display: block; border: 1px solid oklch(0.35 0.02 260); }
+  .show-shot { aspect-ratio: 16/9; }
+  .show-meta { display: flex; justify-content: space-between; padding: 12px 14px; font-size: 12px;
+    letter-spacing: .12em; text-transform: uppercase; color: oklch(0.75 0.01 260); }
+  .show-card:hover .show-meta { color: oklch(0.95 0.004 90); }
+</style>
+
+<section id="library">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">04 — DESIGN LIBRARY</div>
+        <h2>八種模式，<br>選一個當起點。</h2>
+      </div>
+      <p class="lede">模式不是固定模板，可以混用。點「用這個模式」會自動把設定帶進 Skill Builder。</p>
+    </div>
+
+    <div class="grid-4">
+      {modes.map((m) => (
+        <article class="lib-card reveal">
+          <div class="lib-top"><span class="lib-n">{m.n}</span><span class="small">{m.title}</span></div>
+          <h3>{m.zh}</h3>
+          <p class="lib-desc">{m.desc}</p>
+          <p class="lib-use">適用：{m.use}</p>
+          <div class="lib-actions">
+            <a class="btn small" href={`${base}/demos/${m.slug}.html`} target="_blank" rel="noopener">開啟 Demo ↗</a>
+            <a class="btn ghost small" href={`#builder`} data-mode={m.slug}>用這個模式</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lib-card { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .lib-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .lib-n { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); }
+  .lib-desc { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .lib-use { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+  .lib-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+</style>
+
+<script is:inline>
+  // Design Library → Skill Builder: clicking "用這個模式" presets the mode
+  document.querySelectorAll('[data-mode]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const slug = a.getAttribute('data-mode');
+      document.dispatchEvent(new CustomEvent('fs:choose-mode', { detail: { slug } }));
+    });
+  });
+</script>

@@ -1,0 +1,84 @@
+---
+const phases = [
+  ['01', '需求與素材', '主題、受眾、分鐘數、評分標準、交付格式。三到五個問題，然後開始。'],
+  ['02', '內容研究', '查證來源，區分事實、引文、推論、意見。不編造引用。'],
+  ['03', '敘事架構', '每頁一個核心訊息、證據、素材、秒數；秒數加起來等於報告長度。'],
+  ['04', '藝術指導', '依主題挑設計模式與美術風格，說明字體、色彩、格線、動態。'],
+  ['05', '設計原型', '先做一張代表性 Style Frame；有互動就先做動態原型。'],
+  ['06', '簡報開發', 'HTML／CSS／JS；全螢幕、鍵盤、講稿、離線。'],
+  ['07', '品質驗收', '實際渲染、截圖檢查、內容查證、投影可讀性、時間、跨裝置。'],
+  ['08', '交付與部署', 'HTML、PDF、PPTX、PNG、講稿、ZIP，必要時上線。'],
+];
+---
+<section id="workflow" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">05 — WORKFLOW</div>
+        <h2>從報告資料，<br>到上台簡報。</h2>
+      </div>
+      <p class="lede">八個階段，每個階段都有一個可以檢查的完成條件。Quick／Pro／Studio 三種製作模式，決定你要做多深。</p>
+    </div>
+
+    <ol class="phases">
+      {phases.map(([n, t, d]) => (
+        <li class="phase reveal">
+          <span class="ph-n">{n}</span>
+          <div><h3>{t}</h3><p>{d}</p></div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="deliver reveal">
+      <div class="eyebrow">DELIVERY</div>
+      <h3 style="margin:12px 0 18px">交付格式與限制</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h3>HTML</h3>
+          <p>單一檔案，<code>file://</code> 可開，離線播放，鍵盤與全螢幕完整。</p>
+          <span class="badge ok">Verified</span>
+        </div>
+        <div class="card">
+          <h3>PDF · PNG</h3>
+          <p>逐頁圖片保真版：保留設計，但<strong>文字不可搜尋選取</strong>。</p>
+          <span class="badge ok">Verified</span>
+        </div>
+        <div class="card">
+          <h3>PPTX</h3>
+          <p>圖片保真版：每頁一張高解析圖，<strong>不是可編輯版</strong>。</p>
+          <span class="badge ok">Verified</span>
+        </div>
+        <div class="card">
+          <h3>口頭講稿</h3>
+          <p>由每頁備忘錄產出 Markdown，附每頁秒數。</p>
+          <span class="badge ok">Verified</span>
+        </div>
+        <div class="card">
+          <h3>ZIP 專案</h3>
+          <p>完整 Skill 樹：SKILL.md、references、scripts、workflows。</p>
+          <span class="badge ok">Verified</span>
+        </div>
+        <div class="card">
+          <h3>可編輯 PPTX · MP4</h3>
+          <p>尚未成熟，列入後續版本。</p>
+          <span class="badge plan">Planned</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .phases { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
+  .phase { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--rule); }
+  .ph-n { font-size: 13px; letter-spacing: .14em; color: var(--accent); font-weight: 600; padding-top: 6px; min-width: 28px; }
+  .phase h3 { font-size: 20px; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .phase p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .deliver { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--rule); padding-top: 24px; }
+  .badge { display: inline-block; margin-top: 10px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    padding: 4px 8px; border: 1px solid var(--rule); color: var(--muted); }
+  .badge.ok { border-color: oklch(0.6 0.12 150); color: oklch(0.45 0.12 150); }
+  .badge.plan { border-color: oklch(0.75 0.1 70); color: oklch(0.55 0.1 70); }
+  code { font-family: var(--mono); font-size: 13px; background: var(--bg-alt); padding: 1px 4px; }
+  @media (max-width: 760px) { .phases { grid-template-columns: 1fr; } }
+</style>

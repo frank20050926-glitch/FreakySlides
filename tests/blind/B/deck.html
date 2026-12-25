@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電影中的色彩如何影響敘事</title>
+<style>
+:root{--bg:#0c0c0e;--fg:#f3efe8;--muted:#9a938a;--accent:#d9a441;--k:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;
+  font-family:"Noto Serif TC","Songti TC",Georgia,serif}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1920px;height:1080px;transform:scale(var(--k));transform-origin:top left;
+  background:var(--bg);color:var(--fg);overflow:hidden}
+.slide{position:absolute;inset:0;display:none}
+.slide.active{display:block}
+.bg{position:absolute;inset:0}
+.s1 .bg{background:radial-gradient(90% 110% at 30% 30%,#2a1f14 0%,#0c0c0e 65%)}
+.s2 .bg{background:linear-gradient(120deg,#1a1410 0%,#3a241b 50%,#0c0c0e 100%)}
+.s3 .bg{background:radial-gradient(90% 110% at 70% 40%,#142430 0%,#0c0c0e 65%)}
+.s4 .bg{background:linear-gradient(120deg,#101a14 0%,#223528 50%,#0c0c0e 100%)}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.72) 100%)}
+.copy{position:absolute;left:112px;right:112px;bottom:112px;max-width:1500px}
+.eyebrow{font-family:"Noto Sans TC",sans-serif;font-size:24px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+h1{font-size:132px;line-height:1.0;font-weight:600;letter-spacing:-.02em}
+h2{font-size:88px;line-height:1.05;font-weight:600}
+p{font-size:38px;line-height:1.55;color:#d9d3c9;margin-top:22px;max-width:1300px}
+.swatch{position:absolute;right:112px;top:50%;transform:translateY(-50%);display:flex;gap:10px}
+.swatch i{display:block;width:64px;height:200px}
+.num{position:absolute;right:112px;top:96px;font-family:"Noto Sans TC",sans-serif;
+  font-size:22px;color:var(--muted);letter-spacing:.1em}
+#hud{position:fixed;left:16px;bottom:14px;font-size:12px;color:#555;font-family:ui-monospace,monospace}
+#notes{position:fixed;right:0;top:0;width:420px;height:100%;background:#131316;color:#e8e8e8;
+  padding:24px;overflow:auto;display:none;font-size:16px;line-height:1.6;font-family:sans-serif}
+#notes.open{display:block}#notes .note{display:none}#notes .note.active{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><main id="stage">
+  <section class="slide s1 active">
+    <div class="bg"></div><div class="scrim"></div>
+    <div class="num">01</div>
+    <div class="copy">
+      <div class="eyebrow">影像分析 · 8 分鐘</div>
+      <h1>電影中的色彩<br>如何影響敘事</h1>
+      <p>色彩不只是好看的選擇，它說著情節沒說的話。</p>
+    </div>
+  </section>
+
+  <section class="slide s2">
+    <div class="bg"></div><div class="scrim"></div>
+    <div class="num">02</div>
+    <div class="copy">
+      <h2>暖色，讓時間變慢</h2>
+      <p>橙與褐讓觀眾感到親密、懷舊、被包圍。</p>
+    </div>
+    <div class="swatch" aria-hidden="true"><i style="background:#d9a441"></i><i style="background:#8a4b2a"></i><i style="background:#3a241b"></i></div>
+  </section>
+
+  <section class="slide s3">
+    <div class="bg"></div><div class="scrim"></div>
+    <div class="num">03</div>
+    <div class="copy">
+      <h2>冷色，讓距離拉開</h2>
+      <p>藍與青讓空間變冷，人物顯得孤單或警戒。</p>
+    </div>
+    <div class="swatch" aria-hidden="true"><i style="background:#2f6f8f"></i><i style="background:#1d3d57"></i><i style="background:#0f1a24"></i></div>
+  </section>
+
+  <section class="slide s4">
+    <div class="bg"></div><div class="scrim"></div>
+    <div class="num">04</div>
+    <div class="copy">
+      <h2>色彩轉變，就是立場轉變</h2>
+      <p>同一個角色從暖走到冷，觀眾看見的是他的選擇。</p>
+    </div>
+    <div class="swatch" aria-hidden="true"><i style="background:#2f5f3f"></i><i style="background:#223528"></i><i style="background:#101a14"></i></div>
+  </section>
+</main></div>
+<div id="hud">← → · F · P</div>
+<aside id="notes">
+  <div class="note active">開場：色彩是敘事的另一種語言，不只是好看。</div>
+  <div class="note">暖色：說明親密與懷舊。可舉例，但避免引用特定影片的畫面。</div>
+  <div class="note">冷色：說明距離與警戒。</div>
+  <div class="note">收尾：色彩轉變＝立場轉變。</div>
+</aside>
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const notes=[...document.querySelectorAll('#notes .note')];
+  let i=0;
+  const scale=()=>stage.style.setProperty('--k',Math.min(innerWidth/1920,innerHeight/1080));
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');});
+    notes.forEach((s,k)=>s.classList.toggle('active',k===i));}
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key.toLowerCase();
+    if(k==='arrowright'||k===' '||k==='pagedown'||k==='enter'){e.preventDefault();show(i+1);}
+    else if(k==='arrowleft'||k==='pageup'||k==='backspace'){e.preventDefault();show(i-1);}
+    else if(k==='f'){document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.();}
+    else if(k==='p'){document.getElementById('notes').classList.toggle('open');}
+  });
+  addEventListener('resize',scale);scale();show(0);
+})();
+</script>
+</body>
+</html>

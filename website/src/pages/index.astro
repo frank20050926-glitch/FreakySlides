@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroWhy from '../components/HeroWhy.astro';
+import ShowcaseLibrary from '../components/ShowcaseLibrary.astro';
+import Workflow from '../components/Workflow.astro';
+import SkillBuilder from '../components/SkillBuilder.astro';
+import GetStarted from '../components/GetStarted.astro';
+import OpenSource from '../components/OpenSource.astro';
+---
+<Layout>
+  <main>
+    <HeroWhy />
+    <ShowcaseLibrary />
+    <Workflow />
+    <SkillBuilder />
+    <GetStarted />
+    <OpenSource />
+  </main>
+  <script is:inline src="/FreakySlides/builder.js"></script>
+</Layout>

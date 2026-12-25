@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社群媒體如何改變人際關係</title>
+<style>
+:root{--bg:oklch(0.98 0.004 90);--fg:oklch(0.18 0.012 260);--muted:oklch(0.5 0.02 260);
+  --accent:oklch(0.52 0.19 262);--line:oklch(0.9 0.006 260);--k:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;overflow:hidden;
+  font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1920px;height:1080px;transform:scale(var(--k));transform-origin:top left;
+  background:var(--bg);color:var(--fg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:112px;display:none;flex-direction:column;justify-content:center}
+.slide.active{display:flex}
+.eyebrow{font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;font-weight:600}
+h1{font-size:128px;line-height:1.0;font-weight:700;letter-spacing:-.02em}
+h2{font-size:80px;line-height:1.06;font-weight:700;letter-spacing:-.01em;max-width:1500px}
+p{font-size:40px;line-height:1.55;max-width:1400px}
+.lede{font-size:36px;color:var(--muted);margin-top:28px}
+.rule{width:120px;height:6px;background:var(--accent);margin:36px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px}
+.card{border-top:2px solid var(--line);padding-top:22px}
+.card h3{font-size:38px;font-weight:600;margin-bottom:12px}
+.card p{font-size:30px;line-height:1.45;color:var(--muted)}
+.quote{font-size:56px;line-height:1.35;font-weight:600;max-width:1400px}
+.src{position:absolute;left:112px;bottom:64px;font-size:22px;color:var(--muted)}
+.num{position:absolute;right:112px;bottom:64px;font-size:22px;color:var(--muted)}
+#hud{position:fixed;left:16px;bottom:14px;font-size:12px;color:#666;font-family:ui-monospace,monospace}
+#notes{position:fixed;right:0;top:0;width:420px;height:100%;background:#17191d;color:#e8e8e8;
+  padding:24px;overflow:auto;display:none;font-size:16px;line-height:1.6}
+#notes.open{display:block}#notes .note{display:none}#notes .note.active{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><main id="stage">
+  <section class="slide active">
+    <div class="eyebrow">課堂報告 · 5 分鐘</div>
+    <h1>社群媒體如何<br>改變人際關係</h1>
+    <div class="rule"></div>
+    <p class="lede">從「連結」到「表演」，我們和朋友的距離變近了，還是變遠了？</p>
+    <div class="num">1 / 6</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">問題</div>
+    <h2>我們連上更多朋友，<br>卻更少真正說話。</h2>
+    <p class="lede">平台把「互動」量化成按讚與追蹤，關係從對話變成訊號。</p>
+    <div class="num">2 / 6</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">三個改變</div>
+    <div class="grid">
+      <div class="card"><h3>01 表演性</h3><p>我們在發文前先想「別人會怎麼看」。</p></div>
+      <div class="card"><h3>02 即時性</h3><p>訊息變快，但也更容易被讀過就忘。</p></div>
+      <div class="card"><h3>03 比較</h3><p>別人的生活變成一條可滑動的標準。</p></div>
+      <div class="card"><h3>04 界線</h3><p>朋友的定義從「熟人」變成「追蹤者」。</p></div>
+    </div>
+    <div class="num">3 / 6</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">立場</div>
+    <div class="quote">「不是社群媒體讓我們孤獨，<br>而是它讓我們習慣用按讚<br>代替對話。」</div>
+    <div class="src">本組觀點 · 非引用</div>
+    <div class="num">4 / 6</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">另一面</div>
+    <h2>它也在替邊緣的人<br>找到同伴。</h2>
+    <p class="lede">對不敢在現實中開口的人，社群媒體可能是唯一能說出真心的地方。</p>
+    <div class="num">5 / 6</div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">結論</div>
+    <h1 style="font-size:104px">連結不等於理解。</h1>
+    <p class="lede" style="margin-top:40px">問題不是用不用社群媒體，而是我們怎麼用它。</p>
+    <div class="num">6 / 6</div>
+  </section>
+</main></div>
+<div id="hud">← → · F · P</div>
+<aside id="notes">
+  <div class="note active">開場：先問大家今天滑了多久。這份報告要談社群媒體如何改變我們和朋友的方式。</div>
+  <div class="note">我們連上更多朋友，卻更少真正說話。重點是互動被量化成按讚與追蹤。</div>
+  <div class="note">四個改變各花 15 秒：表演性、即時性、比較、界線。不要逐字唸。</div>
+  <div class="note">這句是本組的觀點，不是引用。停一下再往下。</div>
+  <div class="note">也要說另一面：社群媒體對邊緣的人有幫助，避免單面結論。</div>
+  <div class="note">收尾：連結不等於理解。把問題留給觀眾。</div>
+</aside>
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const notes=[...document.querySelectorAll('#notes .note')];
+  let i=0;
+  const scale=()=>stage.style.setProperty('--k',Math.min(innerWidth/1920,innerHeight/1080));
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');});
+    notes.forEach((s,k)=>s.classList.toggle('active',k===i));}
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key.toLowerCase();
+    if(k==='arrowright'||k===' '||k==='pagedown'||k==='enter'){e.preventDefault();show(i+1);}
+    else if(k==='arrowleft'||k==='pageup'||k==='backspace'){e.preventDefault();show(i-1);}
+    else if(k==='f'){document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.();}
+    else if(k==='p'){document.getElementById('notes').classList.toggle('open');}
+  });
+  addEventListener('resize',scale);scale();show(0);
+})();
+</script>
+</body>
+</html>

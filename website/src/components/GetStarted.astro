@@ -1,0 +1,64 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const platforms = [
+  { id: 'claude', name: 'Claude', how: '在對話或 Projects 上傳 <code>skill/SKILL.md</code>，再貼上啟動指令。Claude 也支援原生 Skill 安裝。', step: '上傳 → 貼指令 → 開始' },
+  { id: 'chatgpt', name: 'ChatGPT', how: '在對話中上傳 <code>skill/SKILL.md</code>（需要時再加 references），貼上啟動指令。', step: '上傳 → 貼指令 → 開始' },
+  { id: 'claude-code', name: 'Claude Code', how: '把 <code>skill/</code> 放進 <code>~/.claude/skills/freakyslides</code>，然後在專案裡說「用 FreakySlides」。', step: '安裝 → 說一句話' },
+  { id: 'codex', name: 'Codex', how: '把 <code>SKILL.md</code> 的內容放進 <code>AGENTS.md</code>，或當成專案文件附上。', step: '放文件 → 貼指令' },
+  { id: 'hermes', name: 'Hermes', how: '把 <code>skill/</code> 放到 <code>~/.hermes/skills/freakyslides</code>。', step: '安裝 → 說一句話' },
+  { id: 'generic', name: '其他 AI Agent', how: '上傳 <code>skill/SKILL.md</code>，然後說「照這份 workflow 做」。', step: '上傳 → 貼指令' },
+];
+---
+<section id="start" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">07 — GET STARTED</div>
+        <h2>三件事，<br>就開始做簡報。</h2>
+      </div>
+      <p class="lede">不用會寫程式，不用登入 FreakySlides，也不用付錢。你只需要一個你本來就在用的 AI。</p>
+    </div>
+
+    <div class="grid-4 start-grid">
+      <div class="card reveal"><span class="step-n">1</span><h3>下載 Skill</h3><p>一個 ZIP 檔，解壓後是一個資料夾。裡面最主要的檔案是 <code>SKILL.md</code>。</p></div>
+      <div class="card reveal"><span class="step-n">2</span><h3>上傳給 AI</h3><p>打開 Claude 或 ChatGPT，把 <code>SKILL.md</code> 傳上去（或整個資料夾）。</p></div>
+      <div class="card reveal"><span class="step-n">3</span><h3>貼上指令</h3><p>複製 Skill Builder 給你的指令，貼上，按送出。它會開始問你問題。</p></div>
+      <div class="card reveal"><span class="step-n">4</span><h3>拿到簡報</h3><p>它會做出一個 HTML 檔。用瀏覽器打開，按 F 全螢幕就能上台。</p></div>
+    </div>
+
+    <div class="start-cta reveal">
+      <a class="btn" href={`${base}/skill/freakyslides-skill-v1.0.0-beta.1.zip`} download>下載完整 Skill .zip</a>
+      <a class="btn ghost" href="#builder">回到 Skill Builder</a>
+    </div>
+
+    <details class="plat-details" open>
+      <summary><span class="eyebrow" style="color:var(--accent)">PLATFORM GUIDE</span> <span style="font-size:15px; color:var(--muted); margin-left:10px">各平台怎麼用（先看 Claude 與 ChatGPT 就好）</span></summary>
+      <div class="grid-3" style="margin-top:24px">
+        {platforms.map((p) => (
+          <article class="card plat">
+            <h3>{p.name}</h3>
+            <p set:html={p.how}></p>
+            <span class="plat-step">{p.step}</span>
+            <span class="badge plan">未實測</span>
+          </article>
+        ))}
+      </div>
+      <p class="small" style="margin-top:18px; letter-spacing:0; text-transform:none; color:var(--muted)">
+        註：以上為依各平台公開功能整理的操作方式；本專案實際以 DeepSeek Flash 模型測試，Claude／ChatGPT 等平台 <strong>尚未實測</strong>，請以官方文件為準。
+      </p>
+    </details>
+  </div>
+</section>
+
+<style>
+  .start-grid { margin-bottom: 28px; }
+  .step-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--accent);
+    color: var(--accent); font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .start-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+  .plat-details { border-top: 1px solid var(--rule); padding-top: 20px; }
+  .plat-details summary { cursor: pointer; list-style: none; display: flex; align-items: center; }
+  .plat-details summary::-webkit-details-marker { display: none; }
+  .plat-step { display: block; margin-top: 10px; font-size: 12px; letter-spacing: .08em; color: var(--ink); }
+  .plat .badge { margin-top: 8px; }
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--bg-alt); padding: 1px 4px; }
+</style>

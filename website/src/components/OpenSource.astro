@@ -1,0 +1,69 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const REPO = 'https://github.com/frank20050926-glitch/FreakySlides';
+const docs = [
+  ['README', `${REPO}#readme`, '專案說明與快速開始'],
+  ['MIT License', `${REPO}/blob/main/LICENSE`, '授權與第三方聲明'],
+  ['Changelog', `${REPO}/blob/main/CHANGELOG.md`, '版本更新紀錄'],
+  ['Issues', `${REPO}/issues`, '回報問題與建議'],
+  ['Contributing', `${REPO}/blob/main/CONTRIBUTING.md`, '一起改進 FreakySlides'],
+  ['Releases', `${REPO}/releases`, '版本化 Skill ZIP 下載'],
+];
+---
+<section id="open">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">08 — OPEN SOURCE</div>
+        <h2>程式碼、Skill、授權，<br>全部公開。</h2>
+      </div>
+      <p class="lede">MIT 授權。免費使用、修改、再散布。所有素材都是原創或已確認授權。</p>
+    </div>
+
+    <div class="repo-row">
+      <div>
+        <div class="small">REPOSITORY</div>
+        <a class="repo-link" href={REPO} target="_blank" rel="noopener">github.com/frank20050926-glitch/FreakySlides ↗</a>
+      </div>
+      <a class="btn" href={`${base}/skill/freakyslides-skill-v1.0.0-beta.1.zip`} download>下載 Skill .zip</a>
+    </div>
+
+    <div class="grid-3">
+      {docs.map(([t, href, d]) => (
+        <a class="doc-card reveal" href={href} target="_blank" rel="noopener">
+          <h3>{t} ↗</h3>
+          <p>{d}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="brand-note reveal">
+      <div>
+        <div class="eyebrow" style="color:var(--accent)">FREAKYLAB</div>
+        <p class="lede" style="margin-top:10px">FreakyLab 是 Frank Lin 的個人品牌，FreakyFrame 影像工作室的延伸。<br>
+        北藝大電影系。做這個工具，原本只是為了讓自己早一點睡覺。</p>
+      </div>
+      <div class="brand-links">
+        <a href={REPO} target="_blank" rel="noopener">GitHub ↗</a>
+        <a href={`${base}/skill/freakyslides-skill-v1.0.0-beta.1.zip`} download>下載 Skill</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .repo-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    border: 1px solid var(--rule); padding: 20px 22px; margin-bottom: 28px; }
+  .repo-link { font-size: clamp(16px, 2.1vw, 24px); font-weight: 700; letter-spacing: -0.02em; text-decoration: none;
+    border-bottom: 1px solid transparent; }
+  .repo-link:hover { border-bottom-color: var(--accent); }
+  .doc-card { text-decoration: none; border-top: 1px solid var(--rule); padding-top: 16px; display: block; }
+  .doc-card h3 { font-size: 20px; margin-bottom: 6px; }
+  .doc-card p { color: var(--muted); font-size: 14px; }
+  .doc-card:hover h3 { color: var(--accent); }
+  .brand-note { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+    margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 24px; }
+  .brand-links { display: flex; gap: 20px; align-items: flex-start; }
+  .brand-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .brand-links a:hover { color: var(--ink); }
+</style>

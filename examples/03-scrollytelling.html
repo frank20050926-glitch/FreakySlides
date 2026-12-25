@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scrollytelling — 一條河的流向</title>
+<style>
+:root{--bg:#efece4;--fg:#1b1d22;--muted:#6b6a66;--accent:#1f6f6b;--line:#cfcbc1;--k:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0e0e10;
+  font-family:"Noto Serif TC","Songti TC",Georgia,serif}
+#screen{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:none;
+  scroll-behavior:auto;background:#0e0e10}
+#track{height:400vh}
+#stageWrap{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+#stage{position:relative;width:1920px;height:1080px;transform:scale(var(--k));transform-origin:top left;
+  background:var(--bg);color:var(--fg);overflow:hidden}
+.scene{position:absolute;inset:0;padding:112px;opacity:0;visibility:hidden}
+.scene.on{visibility:visible}
+.kicker{font-family:"Noto Sans TC",sans-serif;font-size:24px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+h1{font-size:120px;line-height:1.02;font-weight:600;letter-spacing:-.01em}
+h2{font-size:84px;line-height:1.06;font-weight:600}
+p{font-size:40px;line-height:1.6;max-width:1200px;margin-top:32px}
+.rule{width:140px;height:5px;background:var(--accent);margin:36px 0}
+.river{position:absolute;left:0;right:0;bottom:0;height:46%;overflow:hidden}
+.river svg{width:100%;height:100%}
+.progress{position:absolute;left:112px;bottom:64px;display:flex;gap:10px}
+.progress i{width:34px;height:5px;background:var(--line);display:block}
+.progress i.on{background:var(--accent)}
+#hud{position:fixed;left:16px;bottom:14px;font-size:12px;color:#666;font-family:ui-monospace,monospace;z-index:5}
+#notes{position:fixed;right:0;top:0;width:420px;height:100%;background:#141518;color:#e8e8e8;
+  padding:24px;overflow:auto;display:none;font-size:16px;line-height:1.6;font-family:sans-serif;z-index:6}
+#notes.open{display:block}
+#notes .note{display:none}#notes .note.active{display:block}
+@media (prefers-reduced-motion:reduce){
+  #screen{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="screen"><div id="track"></div></div>
+<div id="stageWrap"><main id="stage" aria-live="polite">
+  <section class="scene on" data-scene="0">
+    <div class="kicker">Scrollytelling · Demo</div>
+    <h1>一條河<br>的流向</h1>
+    <div class="rule"></div>
+    <p>往下捲，故事會跟著水流前進。</p>
+    <div class="progress"><i class="on"></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="scene" data-scene="1">
+    <div class="kicker">上游</div>
+    <h2>山裡的第一道水</h2>
+    <p>河流從高處開始，安靜而細。</p>
+    <div class="river"><svg viewBox="0 0 1920 500" preserveAspectRatio="none">
+      <path d="M0 300 C 420 240, 640 340, 960 290 S 1500 210, 1920 270 L1920 500 L0 500Z" fill="#1f6f6b" opacity=".28"/>
+      <path d="M0 330 C 420 270, 640 370, 960 320 S 1500 240, 1920 300" stroke="#1f6f6b" stroke-width="6" fill="none"/>
+    </svg></div>
+    <div class="progress"><i></i><i class="on"></i><i></i><i></i></div>
+  </section>
+
+  <section class="scene" data-scene="2">
+    <div class="kicker">中游</div>
+    <h2>城市靠著河<br>長大</h2>
+    <p>船、橋、人，開始沿著水聚集。</p>
+    <div class="river"><svg viewBox="0 0 1920 500" preserveAspectRatio="none">
+      <path d="M0 260 C 520 200, 760 320, 1120 250 S 1600 180, 1920 240 L1920 500 L0 500Z" fill="#1f6f6b" opacity=".34"/>
+      <path d="M0 300 C 520 240, 760 360, 1120 290 S 1600 220, 1920 280" stroke="#1f6f6b" stroke-width="8" fill="none"/>
+    </svg></div>
+    <div class="progress"><i></i><i></i><i class="on"></i><i></i></div>
+  </section>
+
+  <section class="scene" data-scene="3">
+    <div class="kicker">出海口</div>
+    <h2>最後，它<br>流入海</h2>
+    <p>我們與水的關係，決定它的樣子。</p>
+    <div class="river"><svg viewBox="0 0 1920 500" preserveAspectRatio="none">
+      <path d="M0 220 C 560 160, 820 280, 1180 210 S 1640 150, 1920 200 L1920 500 L0 500Z" fill="#1f6f6b" opacity=".4"/>
+    </svg></div>
+    <div class="progress"><i></i><i></i><i></i><i class="on"></i></div>
+  </section>
+</main></div>
+<div id="hud">scroll · ← → · F · P</div>
+<aside id="notes">
+  <div class="note active">開場：往下捲動開始故事。</div>
+  <div class="note">上游：水的起點。</div>
+  <div class="note">中游：城市與水的關係。</div>
+  <div class="note">出海口：做出結論。</div>
+</aside>
+<script>
+(function(){
+  const screen=document.getElementById('screen');
+  const stage=document.getElementById('stage');
+  const scenes=[...stage.querySelectorAll('.scene')];
+  const notes=[...document.querySelectorAll('#notes .note')];
+  const bars=[...document.querySelectorAll('.progress i')];
+  const N=scenes.length-1;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let pos=0, goal=null, token=0, base=0;
+
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const maxScroll=()=>Math.max(1,screen.scrollHeight-screen.clientHeight);
+  const scale=()=>stage.style.setProperty('--k',Math.min(innerWidth/1920,innerHeight/1080));
+
+  function paint(p){
+    p=reduce.matches?Math.round(p):p;
+    scenes.forEach((s,i)=>{
+      const on=p>=i-0.5&&p<i+0.5;
+      s.classList.toggle('on',on);
+      s.style.opacity=on?1:0;
+      s.setAttribute('aria-hidden',on?'false':'true');
+    });
+    const idx=Math.round(p);
+    notes.forEach((s,i)=>s.classList.toggle('active',i===idx));
+    bars.forEach((b,i)=>b.classList.toggle('on',i===idx));
+  }
+  function go(n){
+    n=clamp(n,0,N); if(goal===n)return;
+    const count=++token, from=pos, start=performance.now();
+    const ms=reduce.matches?0:420;
+    goal=n;
+    function tick(now){
+      if(count!==token)return;
+      const t=ms?clamp((now-start)/ms,0,1):1;
+      const e=t*t*(3-2*t);
+      pos=from+(n-from)*e;
+      paint(pos);
+      if(t<1)requestAnimationFrame(tick);
+      else{goal=null;base=n;pos=n;screen.scrollTop=n*maxScroll()/N;}
+    }
+    requestAnimationFrame(tick);
+  }
+  screen.addEventListener('scroll',()=>{
+    if(goal!==null)return;
+    const p=screen.scrollTop/maxScroll()*N;
+    pos=p; base=Math.round(p); paint(p);
+  },{passive:true});
+
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key.toLowerCase();
+    if(k==='arrowdown'||k==='arrowright'||k===' '||k==='pagedown'||k==='enter'){e.preventDefault();go(base+1);}
+    else if(k==='arrowup'||k==='arrowleft'||k==='pageup'||k==='backspace'){e.preventDefault();go(base-1);}
+    else if(k==='home'){e.preventDefault();go(0);}
+    else if(k==='end'){e.preventDefault();go(N);}
+    else if(k==='f'){document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.();}
+    else if(k==='p'){document.getElementById('notes').classList.toggle('open');}
+  });
+  addEventListener('resize',scale);scale();paint(0);base=0;
+})();
+</script>
+</body>
+</html>

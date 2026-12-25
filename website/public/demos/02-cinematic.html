@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinematic — 雨夜</title>
+<style>
+:root{--bg:#0b0b0d;--fg:#f4efe6;--muted:#9a938a;--accent:#e0a458;--k:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;
+  font-family:"Noto Serif TC","Songti TC",Georgia,serif}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1920px;height:1080px;transform:scale(var(--k));transform-origin:top left;
+  background:var(--bg);color:var(--fg);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;overflow:hidden}
+.slide.active{display:block}
+.bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,#1c2330 0%,#0b0b0d 70%)}
+.film::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);
+  pointer-events:none;mix-blend-mode:overlay}
+.rain{position:absolute;inset:-10%;
+  background-image:repeating-linear-gradient(100deg,transparent 0 38px,rgba(255,255,255,.08) 38px 39px);
+  animation:fall 1.6s linear infinite}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(60px)}}
+.scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.7) 100%)}
+.copy{position:absolute;left:112px;right:112px;bottom:112px;max-width:1500px}
+.kicker{font-family:"Noto Sans TC",sans-serif;font-size:24px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+h1{font-size:140px;line-height:1.0;font-weight:600;letter-spacing:-.02em}
+h2{font-size:96px;line-height:1.05;font-weight:600}
+p{font-size:40px;line-height:1.5;color:#d9d3c9;margin-top:24px;max-width:1300px}
+.num{position:absolute;right:112px;top:96px;font-family:"Noto Sans TC",sans-serif;
+  font-size:22px;color:var(--muted);letter-spacing:.1em}
+#hud{position:fixed;left:16px;bottom:14px;font-size:12px;color:#555;font-family:ui-monospace,monospace}
+#notes{position:fixed;right:0;top:0;width:420px;height:100%;background:#131316;color:#e8e8e8;
+  padding:24px;overflow:auto;display:none;font-size:16px;line-height:1.6;font-family:sans-serif}
+#notes.open{display:block}
+#notes .note{display:none}#notes .note.active{display:block}
+@media (prefers-reduced-motion:reduce){.rain{animation:none;opacity:.5}
+  *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><main id="stage">
+  <section class="slide active film">
+    <div class="bg"></div><div class="rain"></div><div class="scrim"></div>
+    <div class="num">01</div>
+    <div class="copy">
+      <div class="kicker">Cinematic Presentation · Demo</div>
+      <h1>雨夜</h1>
+      <p>一場沒有對白的對話。</p>
+    </div>
+  </section>
+
+  <section class="slide film">
+    <div class="bg" style="background:radial-gradient(120% 90% at 30% 40%,#22283a 0%,#0b0b0d 70%)"></div>
+    <div class="rain"></div><div class="scrim"></div>
+    <div class="num">02</div>
+    <div class="copy">
+      <h2>街燈停在<br>同一個位置</h2>
+      <p>鏡頭越慢，城市越安靜。</p>
+    </div>
+  </section>
+
+  <section class="slide film">
+    <div class="bg" style="background:radial-gradient(120% 90% at 70% 60%,#2a2230 0%,#0b0b0d 70%)"></div>
+    <div class="rain"></div><div class="scrim"></div>
+    <div class="num">03</div>
+    <div class="copy">
+      <h1 style="font-size:110px">誰在看？</h1>
+      <p>一句台詞，一個提問。</p>
+    </div>
+  </section>
+</main></div>
+<div id="hud">← → · F · P</div>
+<aside id="notes">
+  <div class="note active">開場：讓畫面先說話，停兩秒再開口。</div>
+  <div class="note">說明鏡頭的節奏如何帶出情緒。</div>
+  <div class="note">收尾：把問題留給觀眾。</div>
+</aside>
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const notes=[...document.querySelectorAll('#notes .note')];
+  let i=0;
+  const scale=()=>stage.style.setProperty('--k',Math.min(innerWidth/1920,innerHeight/1080));
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');});
+    notes.forEach((s,k)=>s.classList.toggle('active',k===i));}
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key.toLowerCase();
+    if(k==='arrowright'||k===' '||k==='pagedown'||k==='enter'){e.preventDefault();show(i+1);}
+    else if(k==='arrowleft'||k==='pageup'||k==='backspace'){e.preventDefault();show(i-1);}
+    else if(k==='f'){document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.();}
+    else if(k==='p'){document.getElementById('notes').classList.toggle('open');}
+  });
+  addEventListener('resize',scale);scale();show(0);
+})();
+</script>
+</body>
+</html>

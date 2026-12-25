@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction C — Swiss Architectural</title>
+<style>
+:root{--bg:#ffffff;--ink:#0a0a0a;--muted:#7a7a7a;--accent:#1f4fff;--rule:#e3e3e0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Inter","Helvetica Neue","Noto Sans TC",sans-serif;min-height:100vh}
+.wrap{max-width:1440px;margin:0 auto;padding:40px 64px}
+.nav{display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--rule);padding-bottom:18px;font-size:13px;letter-spacing:.12em;
+  text-transform:uppercase}
+.nav a{color:var(--ink);text-decoration:none;margin-left:28px}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:64px;margin-top:88px;align-items:end}
+h1{font-size:clamp(56px,7.2vw,124px);line-height:.94;font-weight:700;letter-spacing:-.04em}
+.num{font-size:13px;letter-spacing:.2em;color:var(--accent);margin-bottom:24px}
+.right{border-left:1px solid var(--rule);padding-left:40px}
+.lede{font-size:19px;line-height:1.6;color:var(--muted)}
+.row{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.btn{font-size:14px;padding:15px 26px;text-decoration:none;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:110px;
+  border-top:1px solid var(--rule);padding-top:24px}
+.strip div{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.strip b{display:block;font-size:32px;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><b>FreakySlides.</b><span>
+    <a href="#">Why HTML</a><a href="#">Showcase</a><a href="#">Library</a><a href="#">Builder</a><a href="#">GitHub</a>
+  </span></div>
+  <div class="hero">
+    <div>
+      <div class="num">01 — OPEN SOURCE</div>
+      <h1>它拯救了我<br>無數個北藝大<br>的夜晚。</h1>
+    </div>
+    <div class="right">
+      <p class="lede">Design freely. Present anywhere.<br>免費、開源、跨 AI 平台的簡報設計系統。用自己的 Claude 或 ChatGPT，把資料做成上台的簡報。</p>
+      <div class="row">
+        <a class="btn" href="#">免費開始使用</a>
+        <a class="btn ghost" href="#">查看作品</a>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <div><b>8</b>Design Modes</div>
+    <div><b>6</b>Outputs</div>
+    <div><b>3</b>Workflows</div>
+    <div><b>MIT</b>Licence</div>
+  </div>
+</div>
+</body>
+</html>
